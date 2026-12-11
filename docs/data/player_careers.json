@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated_utc": "2026-12-11T21:54:15Z",
+  "updated_utc": "2026-12-11T23:01:44Z",
   "season": "2026-27",
   "source": "stats.nba.com via nba_api",
   "note": "Regular season, per game, one row per player per season (and per team if traded mid-season)."

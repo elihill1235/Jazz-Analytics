@@ -84,7 +84,7 @@ The audience is me and maybe a friend or two. The goal is to have fun and get be
 - **Heads-up for automation:** GitHub Actions runs on cloud servers, so stats.nba.com will probably block it too. A daily auto-update will likely need to run from my Mac instead. To be decided at step 6.
 - The Mac sandbox has Python 3.10.12 with nba_api, pandas and pyyaml installed.
 
-## Current status (December 11, 2026)
+## Current status (December 11, 2026, evening)
 
 - This folder lives at `~/Documents/Jazz-Analytics` (moved from Downloads on Dec 11). If it ever moves, re-add it to the chat with + > Add folder.
 - `pipeline/test_connection.py` **ran successfully on Dec 9** and received all 30 teams. Jazz: 6-18, offensive rating 108.4 (28th), defensive rating 113.9 (17th), net rating -5.5 (22nd), pace 99.99 (8th).
@@ -141,13 +141,34 @@ Jazz-Analytics/
   - A private preview copy is published on claude.ai: https://claude.ai/artifact/Ppw2WWxjdri1SoFGzfM1MW (it doesn't update itself; the real site will be on GitHub Pages).
 - **First result to track:** Dec 10 @ Lakers: model Jazz +9.7 (21% win chance). Actual: **Jazz won 120-119.** One game proves nothing, but it's the first entry for the model's scorecard.
 - **Current projection (data refreshed Dec 11):** Dec 12 vs Nuggets (Jazz 7-18, Nuggets 12-10): Jazz -1.0, 53% win chance. Biggest gap: turnovers (-6.9) offset by shooting (+6.3). No injuries or Vegas line entered.
-- GitHub repo not created yet. I have a GitHub account.
+- **Site is live (step 6, Dec 11): https://elihill1235.github.io/Jazz-Analytics/**
+  - Repo: https://github.com/elihill1235/Jazz-Analytics (public). GitHub Pages publishes the `docs/` folder from the `main` branch. `docs/.nojekyll` tells GitHub to serve the files as-is.
+  - I use **GitHub Desktop** to save and upload changes. Claude can't push; I do that part.
+  - Folder moved to `~/Documents/Jazz-Analytics` before setting up Git.
+  - Privacy: the first upload was accidentally private, which turned out fine. Personal notes were moved to `PRIVATE_NOTES.md` (git-ignored) and the first commit was amended and force-pushed before the repo went public.
+
+### Round 2 (Dec 11): restyle and four new sections
+- **Restyle:** Jazz colors (Mountain Purple band, Midnight Black header bar, white pages) and Saira / Saira Condensed fonts, a free alternative to ESPN's proprietary typefaces. Charts: purple = good for the Jazz, red = good for the opponent (colorblind-checked). The header and footer are now built once in `docs/js/common.js` and shared by every page.
+- **Players** (`docs/players.html`, `js/players.js`): sortable table with four views (Basics, Shooting, Advanced, Impact), a player panel with bio, key numbers and career points-per-game chart, and a glossary of the stats.
+- **Lineup Lab** (`docs/lineups.html`, `js/lineups.js`): a builder (pick five players, get projected net rating and +/- over 48 minutes, with each player's contribution) and the table of all real five-man lineups with a minutes filter and small-sample flags. Only 9 of 274 lineups have played 20+ minutes together.
+  - Builder method v1: team net rating + average of each player's (on-court net - team net), trusted in proportion to minutes / (minutes + 250); blended with the lineup's real result by possessions / (possessions + 200). Settings in `config/model_weights.yaml` under `lineup_lab`.
+- **Injury Report** (`docs/injuries.html`, `js/injuries.js`, `pipeline/fetch_injuries.py`): reads the NBA's official injury report PDF (ak-static.cms.nba.com, allowed in Claude settings Dec 11). The newest report is found by stepping back in 15-minute increments (Eastern time). Parsing was checked against the on/off rosters: 33 of 33 players who have played matched their listed team.
+  - **The model now uses the official report automatically** (`use_official_injury_report: true` in `config/game_inputs.yaml`): Out = 100%, Doubtful = 75% (new setting), Questionable = 50%, Probable/Available = playing. Manual entries are added on top. Players with no minutes this season aren't counted.
+- **Asset Vault** (`docs/vault.html`, `js/vault.js`): every future pick 2027-2033, kept by hand in **`config/assets.yaml`** (researched Dec 11 from KSL's tracker, SI and ESPN; sources listed on the page). `pipeline/build_assets.py` turns it into `docs/data/assets.json`. Totals: 10 firsts in 7 drafts (+3 beyond one per year), 11 seconds, 6 picks sent or owed. **Update `config/assets.yaml` after any Jazz trade.**
+  - Two items flagged to check: the 2030 Clippers second (league penalty on Clippers picks 2029-2033) and the wording of the 2029 Minnesota protection.
+- `pipeline/run_all.py` now runs 7 steps (adds Injuries and Asset Vault), about 70-90 seconds. `requirements.txt` adds pdfplumber and requests.
+- Small fixes: duplicate AGE column in players.json removed; old Barlow fonts deleted.
+
+### How to update the live site (the routine)
+1. Claude refreshes data and re-runs the model on my Mac: `python3 pipeline/run_all.py`, then `python3 model/preview.py` (with the Desktop app open).
+2. In GitHub Desktop, the changed files appear under **Changes**. Type a short summary (e.g. "Update data for Dec 14 game") and click **Commit to main**.
+3. Click **Push origin**. The site updates in 1 to 2 minutes.
 
 ## Still to decide
 
 - Where the Vegas spreads come from: entered by hand in `config/game_inputs.yaml` for now; later maybe a free odds API (for example, The Odds API's free tier) or a historical dataset.
-- Where the injury report comes from: entered by hand for now (the official NBA injury report is posted on game day). Note: news and odds aggregator pages found by web search on Dec 9 showed Jazz records that didn't match the official 6-18, so they weren't used.
-- Data not pulled yet (add when the relevant section is built): 3-point shot zones by team (corner vs above-the-break, for the 3PT chart), and draft-pick assets (Asset Vault; likely entered by hand).
+- ~~Where the injury report comes from.~~ Decided Dec 11: the NBA's official injury report PDF, pulled automatically.
+- Data not pulled yet: 3-point shot zones by team (corner vs above-the-break, for the 3PT chart); several past seasons of team stats (for the Trade Analyzer).
 
 ## Known model issues to work through together (model review session)
 
@@ -158,6 +179,8 @@ Jazz-Analytics/
 - The regression is fit on this season only (60 data points) and may be unstable early in the season.
 - No backtest yet: the model hasn't been measured against past results or Vegas lines.
 - Home court (2.0), rest values and the 12-point standard deviation are rules of thumb, not measured.
+- On/off can point the wrong way for good players. Example (Dec 11): the injury math says Golden State is *better* without Draymond Green, because the Warriors have played better with him off the floor this season. Is that real or noise?
+- The Lineup Lab method double-counts players who usually share the floor; adjusted plus-minus would separate them.
 
 ## Next steps (first round)
 
@@ -167,7 +190,10 @@ Jazz-Analytics/
 4. ~~Build matchup model v1.~~ v1 done Dec 9.
    - Code walkthrough written (`CODE_WALKTHROUGH.md`). **Model review session still to do** (postponed so the website could come first).
 5. ~~Build a simple Game Preview page.~~ Done Dec 11.
-6. **Up next:** create the GitHub repo and publish to GitHub Pages (I sign in to GitHub myself). Decide how daily updates run (see "Heads-up for automation").
+6. ~~Create the GitHub repo and publish to GitHub Pages.~~ Done Dec 11. Still to decide: how daily updates run (see "Heads-up for automation"); for now it's the manual routine above.
+7. ~~Players, Lineup Lab, Injury Report, Asset Vault; restyle.~~ Done Dec 11.
+8. **Up next: the model review session** (learn the metrics, fix the known issues below, including the Lineup Lab method).
+9. Then: **Trade Analyzer** (needs several past seasons of team data; build after the model review). Also: the 3-point zone chart, and a scorecard of the model's results vs Vegas.
 
 ## Prompt to start a new chat
 

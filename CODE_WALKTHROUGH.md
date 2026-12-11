@@ -1,6 +1,6 @@
 # Code Walkthrough: How the Jazz Analytics Project Works
 
-*Written December 9, 2026, after steps 1–4; website section added December 11. A plain-language tour of every file and command so far, for someone new to coding. Excel comparisons throughout.*
+*Written December 9, 2026, after steps 1–4; website sections added December 11. A plain-language tour of every file and command so far, for someone new to coding. Excel comparisons throughout.*
 
 ---
 
@@ -284,3 +284,26 @@ Three languages run in the browser, each with one job:
 **Why `python3 -m http.server`?** For safety, browsers won't let a page opened straight from a folder read other files. That command runs a tiny web server on your own Mac, so the page loads the way it will on the real site. On GitHub Pages this isn't needed.
 
 **How it was tested:** screenshots at desktop and phone width, in light and dark mode, plus a test version with injuries and a Vegas line entered and every section opened. The checks measured that nothing was wider than a phone screen. Testing caught three issues, all fixed: the menu widened the page on phones, a sentence started with a lowercase letter, and zero-value bridge rows showed a stray dot instead of a tick.
+
+---
+
+## 9. Round 2: restyle and four new pages (December 11)
+
+**Shared pieces.** Every page starts with an empty `<header id="site-header">` and `<footer id="site-footer">`. `renderHeader()` and `renderFooter()` in `js/common.js` fill them, so the menu is written once, like a header row you freeze on every sheet. `makeSortable()` lets any table sort when you click a column header: each cell carries its raw number in `data-v="..."`, so 21.2 sorts as a number, not as text.
+
+**The restyle** is almost entirely in `css/site.css`: new color variables (`--purple`, `--black`, `--jazz-edge`) and new fonts. Because every page uses those variables, changing them restyled the whole site at once.
+
+**Players (`js/players.js`).** A `VIEWS` list defines each tab's columns: which data field, its label, how to format it, and a hover explanation. Switching tabs just rebuilds the table from a different column list, like swapping which columns a pivot table shows.
+
+**Lineup Lab (`js/lineups.js`).** `project()` is the builder's formula (the steps are written out on the page under "How the projection works"). `renderBuilder()` draws the player buttons and the result. The table of real lineups is filtered by the minutes slider each time it moves.
+
+**Injury Report (`pipeline/fetch_injuries.py`).** The trickiest code so far, because the data is a PDF, not a table:
+1. `find_latest()` tries report addresses from now backward in 15-minute steps until one exists.
+2. `pdfplumber` gives every word on each page with its position. `column_edges()` finds where each column starts from the header row; each word is then placed in a column by its left edge, the same way you'd read a printed table.
+3. Rows that only show the team once are filled down, like unmerging cells in Excel.
+4. Reasons that wrap onto two lines are glued back to the right player.
+Testing caught three real bugs: pages 2-4 have no header row, the "Injury/Illness" reasons were mistaken for the page title, and a "NOT YET SUBMITTED" note got glued to the wrong player. The final check matched every listed player against the NBA's own rosters: 33 of 33.
+
+**Model change (`model/matchup.py`).** `status_lists()` picks one team's players for the game's date out of the report; `injury_adjustment()` now takes Out / Doubtful / Questionable lists, ignores spaces, accents and capitals when matching names, and skips duplicates.
+
+**Asset Vault.** Traded picks have no data feed, so the list lives in `config/assets.yaml`, written to be read and edited by a person. `pipeline/build_assets.py` checks every entry has the required fields and converts it to JSON for the page, the same idea as a data-validation rule on an input tab.

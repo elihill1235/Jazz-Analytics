@@ -71,8 +71,9 @@ def main():
     # Merge Base + Advanced on PLAYER_ID, skipping columns Base already has.
     new_cols = [c for c in adv.columns if c not in base.columns]
     stats = base.merge(adv[["PLAYER_ID"] + new_cols], on="PLAYER_ID", how="left")
-    # Drop the NBA's internal working columns (names starting with "sp_work").
-    stats = stats[[c for c in stats.columns if not c.startswith("sp_work")]]
+    # Drop the NBA's internal working columns (names starting with "sp_work"),
+    # and AGE, which the roster already has (two AGE columns would clash in the merge).
+    stats = stats[[c for c in stats.columns if not c.startswith("sp_work") and c != "AGE"]]
 
     # "Outer" merge keeps everyone: current roster players who haven't played yet,
     # AND players who played for the Jazz this season but are gone now.

@@ -6,6 +6,79 @@
    data into the page they see.
    ===================================================================== */
 
+/* Make text safe to insert into the page (stops odd characters in names breaking the HTML). */
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g,
+  (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* ---------- The header bar and footer, shared by every page ----------
+   Each page has an empty <header id="site-header"> and <footer id="site-footer">;
+   these fill them, so the menu only has to be written once. */
+
+const PAGES = [
+  { file: "index.html", name: "Game Preview" },
+  { file: "injuries.html", name: "Injury Report" },
+  { file: "players.html", name: "Players" },
+  { file: "lineups.html", name: "Lineup Lab" },
+  { file: "vault.html", name: "Asset Vault" },
+  { file: null, name: "Trade Analyzer" },          // not built yet
+];
+
+function renderHeader(currentFile) {
+  const items = PAGES.map((p) => p.file
+    ? `<li><a href="${p.file}"${p.file === currentFile ? ' class="current" aria-current="page"' : ""}>${p.name}</a></li>`
+    : `<li><span>${p.name}<small>soon</small></span></li>`).join("");
+  document.getElementById("site-header").outerHTML = `
+    <header class="site-header">
+      <div class="wrap">
+        <a class="wordmark" href="index.html"><i aria-hidden="true"></i>Jazz Analytics</a>
+        <nav aria-label="Sections"><ul>${items}</ul></nav>
+      </div>
+    </header>`;
+}
+
+function renderFooter(extra = "") {
+  document.getElementById("site-footer").outerHTML = `
+    <footer class="site-footer">
+      <div class="wrap">
+        ${extra ? `<p>${extra}</p>` : ""}
+        <p>Data from stats.nba.com via nba_api and the NBA's official injury report.
+        A personal analytics project, not affiliated with the Utah Jazz or the NBA.</p>
+      </div>
+    </footer>`;
+}
+
+/* ---------- Sortable tables ----------
+   Click a column header to sort by it; click again to flip the order.
+   Each cell can carry data-v="number" so it sorts by value, not by text. */
+function makeSortable(table, onSort) {
+  const heads = [...table.querySelectorAll("thead th")];
+  heads.forEach((th, i) => {
+    th.classList.add("sortable");
+    th.tabIndex = 0;
+    const sort = () => {
+      const desc = !th.classList.contains("sorted-desc");
+      heads.forEach((h) => h.classList.remove("sorted-desc", "sorted-asc"));
+      th.classList.add(desc ? "sorted-desc" : "sorted-asc");
+      const body = table.tBodies[0];
+      const rows = [...body.rows];
+      const val = (r) => {
+        const c = r.cells[i];
+        const v = c?.dataset.v;
+        return v !== undefined ? (v === "" ? -Infinity : Number(v)) : (c?.textContent || "").toLowerCase();
+      };
+      rows.sort((a, b) => {
+        const x = val(a), y = val(b);
+        const cmp = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y));
+        return desc ? -cmp : cmp;
+      });
+      rows.forEach((r) => body.appendChild(r));
+      if (onSort) onSort();
+    };
+    th.addEventListener("click", sort);
+    th.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sort(); } });
+  });
+}
+
 /* Load one of the data files the Python pipeline saved in docs/data/.
    "async" + "await" mean: start the download, wait for it, then continue.
    (If a preview copy of the site has the data built in, use that instead.) */
@@ -31,6 +104,8 @@ const fmt = {
   pct: (x, digits = 0) => `${(x * 100).toFixed(digits)}%`,
   // 112.94 -> "112.9"
   one: (x) => Number(x).toFixed(1),
+  // 0.4567 -> ".457" (how basketball writes shooting percentages)
+  rate: (x) => (x == null ? "–" : Number(x).toFixed(3).replace(/^0/, "")),
 };
 
 /* "Los Angeles Lakers" -> "Lakers", "Portland Trail Blazers" -> "Trail Blazers" */

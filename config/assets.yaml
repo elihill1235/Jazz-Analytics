@@ -1,0 +1,241 @@
+# =====================================================================
+#  assets.yaml  —  the Asset Vault: every future Jazz draft pick
+# =====================================================================
+#  There's no official data feed for traded picks, so this list is kept
+#  by hand. Researched December 11, 2026 from public trackers (sources at
+#  the bottom). Edit it when the Jazz make a trade, then run:
+#      python3 pipeline/build_assets.py
+#  (run_all.py does this too).
+#
+#  Fields for each pick:
+#    year, round      : draft year and round (1 or 2)
+#    direction        : "incoming" (the Jazz hold it) or "outgoing" (owed to another team)
+#    team             : whose pick it originally is (UTA = the Jazz's own)
+#    title            : short name shown on the card
+#    terms            : the conditions, in plain English
+#    trade            : where it came from (or why it's owed)
+#    check            : (optional) something to double-check
+# =====================================================================
+
+as_of: "2026-12-11"
+
+picks:
+  # ---------------- 2027 ----------------
+  - year: 2027
+    round: 1
+    direction: incoming
+    team: UTA/CLE/MIN
+    title: Second-best of Jazz, Cavaliers, Timberwolves firsts
+    terms: >-
+      Three 2027 firsts (Utah's, Cleveland's, Minnesota's) are ranked. Memphis gets the best,
+      the Jazz get the second-best, and Phoenix gets the worst. All unprotected.
+    trade: Rudy Gobert trade (2022), Donovan Mitchell trade (2022), Jaren Jackson Jr. trade (Feb 2026)
+  - year: 2027
+    round: 1
+    direction: outgoing
+    team: UTA/CLE/MIN
+    title: Best of Jazz, Cavaliers, Timberwolves firsts, to Memphis
+    terms: The most favorable of the three 2027 firsts goes to the Grizzlies.
+    trade: Jaren Jackson Jr. trade (Feb 2026)
+  - year: 2027
+    round: 1
+    direction: outgoing
+    team: LAL
+    title: Lakers first (top-4 protected), to Memphis
+    terms: Originally acquired from the Lakers; sent on to the Grizzlies. Top-4 protected.
+    trade: Jaren Jackson Jr. trade (Feb 2026)
+  - year: 2027
+    round: 2
+    direction: incoming
+    team: BOS/ORL
+    title: Best of Celtics, Magic seconds
+    terms: The more favorable of Boston's and Orlando's 2027 second-rounders.
+    trade: Georges Niang trade
+  - year: 2027
+    round: 2
+    direction: incoming
+    team: DEN
+    title: Nuggets second
+    terms: Denver's 2027 second-rounder.
+    trade: Chris Boucher trade (Feb 2026, via Boston)
+  - year: 2027
+    round: 2
+    direction: incoming
+    team: LAC
+    title: Clippers second
+    terms: The Clippers' 2027 second-rounder.
+    trade: John Collins trade
+  - year: 2027
+    round: 2
+    direction: outgoing
+    team: UTA
+    title: Jazz second, to Indiana
+    terms: The Jazz's own 2027 second-rounder.
+    trade: Rayjon Tucker trade (2020, via Cleveland)
+
+  # ---------------- 2028 ----------------
+  - year: 2028
+    round: 1
+    direction: incoming
+    team: UTA/CLE/LAL
+    title: Best of Jazz, Cavaliers, Lakers firsts
+    terms: >-
+      The Jazz keep the most favorable of their own, Cleveland's and the Lakers' 2028 firsts
+      (swap rights from the Mitchell and Kessler trades).
+    trade: Donovan Mitchell trade (2022), Walker Kessler trade (2026)
+  - year: 2028
+    round: 2
+    direction: incoming
+    team: CLE
+    title: Cavaliers second
+    terms: Cleveland's 2028 second-rounder.
+    trade: Lonzo Ball trade (Feb 2026)
+  - year: 2028
+    round: 2
+    direction: incoming
+    team: DET/CHA/LAC/MIA/NYK
+    title: Worst of five teams' seconds
+    terms: The least favorable of Detroit's, Charlotte's, the Clippers', Miami's and New York's 2028 second-rounders.
+    trade: Dennis Schroder trade
+  - year: 2028
+    round: 2
+    direction: outgoing
+    team: UTA
+    title: Jazz second, to Oklahoma City
+    terms: The Jazz's 2028 second-rounder.
+    trade: Miye Oni trade
+
+  # ---------------- 2029 ----------------
+  - year: 2029
+    round: 1
+    direction: incoming
+    team: UTA/CLE/MIN
+    title: Best of Jazz, Cavaliers, Timberwolves firsts
+    terms: >-
+      The three 2029 firsts are ranked; the Jazz get the best and second-best, Phoenix gets the worst.
+      Minnesota's pick is top-5 protected.
+    trade: Rudy Gobert trade (2022), Donovan Mitchell trade (2022)
+  - year: 2029
+    round: 1
+    direction: incoming
+    team: UTA/CLE/MIN
+    title: Second-best of Jazz, Cavaliers, Timberwolves firsts
+    terms: See above. If Minnesota's pick lands in the top 5 and isn't sent, the Jazz get Minnesota's 2029 second-rounder instead.
+    trade: Rudy Gobert trade (2022), Donovan Mitchell trade (2022)
+  - year: 2029
+    round: 2
+    direction: incoming
+    team: UTA
+    title: Jazz second
+    terms: The Jazz's own 2029 second-rounder.
+    trade: Own pick
+
+  # ---------------- 2030 ----------------
+  - year: 2030
+    round: 1
+    direction: incoming
+    team: UTA/LAL
+    title: Jazz first, or swap with the Lakers
+    terms: The Jazz can swap their 2030 first for the Lakers' if the Lakers' is better.
+    trade: Walker Kessler trade (2026)
+  - year: 2030
+    round: 2
+    direction: incoming
+    team: UTA/LAC
+    title: Worse of Jazz, Clippers seconds
+    terms: The Jazz keep the less favorable of their own and the Clippers' 2030 second-rounders; the better one goes to Charlotte.
+    trade: Kris Dunn trade; Collin Sexton trade
+    check: The league took away some Clippers picks from 2029 to 2033 as a penalty; confirm whether this second-rounder is affected.
+
+  # ---------------- 2031 ----------------
+  - year: 2031
+    round: 1
+    direction: incoming
+    team: UTA
+    title: Jazz first
+    terms: The Jazz's own 2031 first-rounder.
+    trade: Own pick
+  - year: 2031
+    round: 1
+    direction: incoming
+    team: LAL
+    title: Lakers first (unprotected)
+    terms: The Lakers' 2031 first-rounder, unprotected.
+    trade: Walker Kessler trade (2026)
+  - year: 2031
+    round: 1
+    direction: outgoing
+    team: PHX
+    title: Suns first, to Memphis
+    terms: Phoenix's 2031 first-rounder (unprotected), acquired earlier and sent on to the Grizzlies.
+    trade: Jaren Jackson Jr. trade (Feb 2026)
+  - year: 2031
+    round: 2
+    direction: incoming
+    team: UTA
+    title: Jazz second
+    terms: The Jazz's own 2031 second-rounder.
+    trade: Own pick
+  - year: 2031
+    round: 2
+    direction: incoming
+    team: BOS/CLE
+    title: Best of Celtics, Cavaliers seconds
+    terms: The more favorable of Boston's and Cleveland's 2031 second-rounders.
+    trade: Georges Niang trade
+
+  # ---------------- 2032 ----------------
+  - year: 2032
+    round: 1
+    direction: incoming
+    team: UTA
+    title: Jazz first
+    terms: The Jazz's own 2032 first-rounder.
+    trade: Own pick
+  - year: 2032
+    round: 2
+    direction: incoming
+    team: CLE
+    title: Cavaliers second
+    terms: Cleveland's 2032 second-rounder.
+    trade: Lonzo Ball trade (Feb 2026)
+  - year: 2032
+    round: 2
+    direction: outgoing
+    team: UTA
+    title: Jazz second, to Washington
+    terms: The Jazz's own 2032 second-rounder.
+    trade: Walter Clayton Jr. trade
+
+  # ---------------- 2033 ----------------
+  - year: 2033
+    round: 1
+    direction: incoming
+    team: UTA
+    title: Jazz first
+    terms: The Jazz's own 2033 first-rounder.
+    trade: Own pick
+  - year: 2033
+    round: 1
+    direction: incoming
+    team: LAL
+    title: Lakers first (unprotected)
+    terms: The Lakers' 2033 first-rounder, unprotected.
+    trade: Walker Kessler trade (2026)
+  - year: 2033
+    round: 2
+    direction: incoming
+    team: UTA
+    title: Jazz second
+    terms: The Jazz's own 2033 second-rounder.
+    trade: Own pick
+
+sources:
+  - name: "KSL Sports: Utah Jazz Draft Pick Asset Tracker (updated July 1, 2026)"
+    url: https://sports.ksl.com/nba/utah-jazz/utah-jazz-draft-asset-tracker/491763
+  - name: "Sports Illustrated: Utah Jazz Draft Picks, Full List of Every Selection in 2027, 2028 & Beyond"
+    url: https://www.si.com/nba/jazz/onsi/utah-jazz-draft-picks-full-list-of-every-selection-in-2027-2028-beyond
+  - name: "ESPN: Grizzlies trade Jaren Jackson Jr. to Jazz in 8-player deal (Feb 3, 2026)"
+    url: https://africa.espn.com/nba/story/_/id/47818224/sources-grizzlies-trade-jaren-jackson-jr-jazz-8-player-deal
+  - name: "Sports Illustrated: Full List of Jazz Draft Picks After the Kessler Trade"
+    url: https://www.si.com/nba/jazz/onsi/full-list-of-jazz-draft-picks-after-kessler-trade-in-2027-2028-beyond

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!--
+  injuries.html  —  the Injury Report
+
+  Top: both teams in the Jazz's next game, with what each absence is worth
+  in the model (data/preview.json). Below: every team on the NBA's official
+  report (data/injuries.json). Filled in by js/injuries.js.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Injury Report: Jazz Analytics</title>
+  <meta name="description" content="The NBA's official injury report for the Jazz's next game and the whole league, with each absence's effect on the model.">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <div class="band">
+      <div class="wrap page-title">
+        <h1>Injury Report</h1>
+        <p id="report-line">From the NBA's official injury report.</p>
+      </div>
+    </div>
+
+    <div class="wrap" id="content">
+      <section class="block" id="next-game"></section>
+
+      <section class="block">
+        <header>
+          <h2>Around the league</h2>
+          <p>Every player on the latest official report, grouped by game.</p>
+        </header>
+        <div class="controls">
+          <label class="inline">Status
+            <select id="status-filter">
+              <option value="">All</option>
+              <option>Out</option><option>Doubtful</option><option>Questionable</option>
+              <option>Probable</option><option>Available</option>
+            </select></label>
+          <label class="inline">Team <select id="team-filter"><option value="">All teams</option></select></label>
+        </div>
+        <div id="league"></div>
+      </section>
+
+      <section class="block">
+        <details>
+          <summary>What the statuses mean</summary>
+          <div class="details-body">
+            <p><span class="tag out">Out</span> Will not play. The model counts the full effect.</p>
+            <p><span class="tag doubtful">Doubtful</span> Unlikely to play. The model counts 75% of the effect.</p>
+            <p><span class="tag questionable">Questionable</span> A real chance either way. The model counts 50%.</p>
+            <p><span class="tag probable">Probable</span> Likely to play. The model treats him as playing.</p>
+            <p><span class="tag available">Available</span> Cleared to play, often after being listed earlier.</p>
+            <p class="muted">The percentages are settings in <code>config/model_weights.yaml</code>. A player who hasn't
+            played this season isn't counted: the team's season numbers already reflect playing without him.</p>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/injuries.js"></script>
+</body>
+</html>

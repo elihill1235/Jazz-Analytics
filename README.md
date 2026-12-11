@@ -2,7 +2,9 @@
 
 A personal analytics site about the Utah Jazz: a matchup model that projects each game and compares it with the Vegas spread, plus an injury report, a player database, a Lineup Lab, a Trade Analyzer and an Asset Vault of future draft picks.
 
-**Status:** early build. The data connection is working; the matchup model is next.
+**Live site:** https://elihill1235.github.io/Jazz-Analytics/
+
+**Status:** early build. The Game Preview page and matchup model v1 are live; the other sections are coming.
 
 ## How it's organized
 

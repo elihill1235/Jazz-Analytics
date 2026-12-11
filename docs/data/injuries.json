@@ -1,0 +1,576 @@
+{
+ "meta": {
+  "updated_utc": "2026-12-11T23:02:25Z",
+  "season": "2026-27",
+  "source": "stats.nba.com via nba_api",
+  "note": "Official NBA injury report. Status: Out, Doubtful, Questionable, Probable, Available."
+ },
+ "data": {
+  "report_issued_et": "2026-12-11 06:00 PM",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_06_00PM.pdf",
+  "entries": [
+   {
+    "date": "12/11/2026",
+    "time_et": "08:00",
+    "matchup": "SAS@BOS",
+    "team": "San Antonio Spurs",
+    "team_abbrev": "SAS",
+    "player": "Dylan Harper",
+    "status": "Questionable",
+    "reason": "Right Ankle Sprain"
+   },
+   {
+    "date": "12/11/2026",
+    "time_et": "08:00",
+    "matchup": "SAS@BOS",
+    "team": "San Antonio Spurs",
+    "team_abbrev": "SAS",
+    "player": "Tobias Harris",
+    "status": "Out",
+    "reason": "Left Calf Strain"
+   },
+   {
+    "date": "12/11/2026",
+    "time_et": "08:00",
+    "matchup": "SAS@BOS",
+    "team": "San Antonio Spurs",
+    "team_abbrev": "SAS",
+    "player": "Keldon Johnson",
+    "status": "Out",
+    "reason": "Right Hamstring Strain"
+   },
+   {
+    "date": "12/11/2026",
+    "time_et": "08:00",
+    "matchup": "SAS@BOS",
+    "team": "San Antonio Spurs",
+    "team_abbrev": "SAS",
+    "player": "Luke Kornet",
+    "status": "Out",
+    "reason": "Personal Reasons"
+   },
+   {
+    "date": "12/11/2026",
+    "time_et": "08:00",
+    "matchup": "SAS@BOS",
+    "team": "San Antonio Spurs",
+    "team_abbrev": "SAS",
+    "player": "Jayden Quaintance",
+    "status": "Out",
+    "reason": "Right Knee Surgery"
+   },
+   {
+    "date": "12/11/2026",
+    "time_et": "08:00",
+    "matchup": "SAS@BOS",
+    "team": "San Antonio Spurs",
+    "team_abbrev": "SAS",
+    "player": "Victor Wembanyama",
+    "status": "Questionable",
+    "reason": "Left Knee Contusion"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "05:00",
+    "matchup": "MIL@MEM",
+    "team": "Milwaukee Bucks",
+    "team_abbrev": "MIL",
+    "player": "Kasparas Jakucionis",
+    "status": "Out",
+    "reason": "G League - On Assignment"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "05:00",
+    "matchup": "MIL@MEM",
+    "team": "Milwaukee Bucks",
+    "team_abbrev": "MIL",
+    "player": "Kam Jones",
+    "status": "Out",
+    "reason": "G League - Two-Way"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "05:00",
+    "matchup": "MIL@MEM",
+    "team": "Milwaukee Bucks",
+    "team_abbrev": "MIL",
+    "player": "Kyle Kuzma",
+    "status": "Out",
+    "reason": "Right Adductor soreness"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "05:00",
+    "matchup": "MIL@MEM",
+    "team": "Milwaukee Bucks",
+    "team_abbrev": "MIL",
+    "player": "Bogoljub Markovic",
+    "status": "Out",
+    "reason": "G League - On Assignment"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "05:00",
+    "matchup": "MIL@MEM",
+    "team": "Milwaukee Bucks",
+    "team_abbrev": "MIL",
+    "player": "Gary Trent Jr.",
+    "status": "Questionable",
+    "reason": "Left Adductor soreness"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "05:00",
+    "matchup": "MIL@MEM",
+    "team": "Milwaukee Bucks",
+    "team_abbrev": "MIL",
+    "player": "Myles Turner",
+    "status": "Out",
+    "reason": "Right MCL Sprain"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "05:00",
+    "matchup": "MIL@MEM",
+    "team": "Memphis Grizzlies",
+    "team_abbrev": "MEM",
+    "player": "Cameron Boozer",
+    "status": "Out",
+    "reason": "Right Medial Ankle Sprain"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "05:00",
+    "matchup": "MIL@MEM",
+    "team": "Memphis Grizzlies",
+    "team_abbrev": "MEM",
+    "player": "GG Jackson",
+    "status": "Out",
+    "reason": "Left 5th Metatarsal Fracture"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "05:00",
+    "matchup": "MIL@MEM",
+    "team": "Memphis Grizzlies",
+    "team_abbrev": "MEM",
+    "player": "Ty Jerome",
+    "status": "Out",
+    "reason": "Right Hamstring Strain"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "05:00",
+    "matchup": "MIL@MEM",
+    "team": "Memphis Grizzlies",
+    "team_abbrev": "MEM",
+    "player": "Karim Lopez",
+    "status": "Out",
+    "reason": "Right Hamstring Strain"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "05:00",
+    "matchup": "MIL@MEM",
+    "team": "Memphis Grizzlies",
+    "team_abbrev": "MEM",
+    "player": "Richie Saunders",
+    "status": "Out",
+    "reason": "Right Knee Surgery"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "07:00",
+    "matchup": "CHA@WAS",
+    "team": "Charlotte Hornets",
+    "team_abbrev": "CHA",
+    "player": "Michael Ajayi",
+    "status": "Out",
+    "reason": "G League - Two-Way"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "07:00",
+    "matchup": "CHA@WAS",
+    "team": "Charlotte Hornets",
+    "team_abbrev": "CHA",
+    "player": "Kylan Boswell",
+    "status": "Out",
+    "reason": "G League - Two-Way"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "07:00",
+    "matchup": "CHA@WAS",
+    "team": "Charlotte Hornets",
+    "team_abbrev": "CHA",
+    "player": "PJ Hall",
+    "status": "Out",
+    "reason": "G League - Two-Way"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "07:00",
+    "matchup": "CHA@WAS",
+    "team": "Charlotte Hornets",
+    "team_abbrev": "CHA",
+    "player": "Kon Knueppel",
+    "status": "Out",
+    "reason": "Left Hamstring Strain"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "07:00",
+    "matchup": "CHA@WAS",
+    "team": "Charlotte Hornets",
+    "team_abbrev": "CHA",
+    "player": "Liam McNeeley",
+    "status": "Out",
+    "reason": "G League - On Assignment"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "07:00",
+    "matchup": "CHA@WAS",
+    "team": "Charlotte Hornets",
+    "team_abbrev": "CHA",
+    "player": "Hannes Steinbach",
+    "status": "Out",
+    "reason": "G League - On Assignment"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "07:00",
+    "matchup": "CHA@WAS",
+    "team": "Washington Wizards",
+    "team_abbrev": "WAS",
+    "player": "Justin Champagnie",
+    "status": "Out",
+    "reason": "Right Foot Surgery"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "07:00",
+    "matchup": "CHA@WAS",
+    "team": "Washington Wizards",
+    "team_abbrev": "WAS",
+    "player": "Tristan Vukcevic",
+    "status": "Out",
+    "reason": "Left Hip Impingement"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "07:00",
+    "matchup": "CHA@WAS",
+    "team": "Washington Wizards",
+    "team_abbrev": "WAS",
+    "player": "Jamir Watkins",
+    "status": "Out",
+    "reason": "Left ACL Repair / Surgery"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "07:30",
+    "matchup": "ORL@PHI",
+    "team": "Orlando Magic",
+    "team_abbrev": "ORL",
+    "player": "Paolo Banchero",
+    "status": "Out",
+    "reason": "Right High Ankle Sprain"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "07:30",
+    "matchup": "ORL@PHI",
+    "team": "Orlando Magic",
+    "team_abbrev": "ORL",
+    "player": "Colin Castleton",
+    "status": "Out",
+    "reason": "G League - Two-Way"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "07:30",
+    "matchup": "ORL@PHI",
+    "team": "Orlando Magic",
+    "team_abbrev": "ORL",
+    "player": "Jonathan Isaac",
+    "status": "Out",
+    "reason": "Left Knee Injury Management"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "07:30",
+    "matchup": "ORL@PHI",
+    "team": "Orlando Magic",
+    "team_abbrev": "ORL",
+    "player": "Alex Morales",
+    "status": "Questionable",
+    "reason": "Left Thumb Sprain"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "07:30",
+    "matchup": "ORL@PHI",
+    "team": "Orlando Magic",
+    "team_abbrev": "ORL",
+    "player": "Izaiyah Nelson",
+    "status": "Out",
+    "reason": "Left Ankle injury recovery"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "07:30",
+    "matchup": "ORL@PHI",
+    "team": "Orlando Magic",
+    "team_abbrev": "ORL",
+    "player": "Noah Penda",
+    "status": "Out",
+    "reason": "Right Partially torn"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "07:30",
+    "matchup": "ORL@PHI",
+    "team": "Philadelphia 76ers",
+    "team_abbrev": "PHI",
+    "player": "Jaylen Brown",
+    "status": "Out",
+    "reason": "hamstring Left Hamstring Injury Management"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "07:30",
+    "matchup": "ORL@PHI",
+    "team": "Philadelphia 76ers",
+    "team_abbrev": "PHI",
+    "player": "Justin Edwards",
+    "status": "Questionable",
+    "reason": "G League - On Assignment"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "07:30",
+    "matchup": "ORL@PHI",
+    "team": "Philadelphia 76ers",
+    "team_abbrev": "PHI",
+    "player": "Ariel Hukporti",
+    "status": "Out",
+    "reason": "Right Achilles Tendon Rupture / Tear"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "07:30",
+    "matchup": "ORL@PHI",
+    "team": "Philadelphia 76ers",
+    "team_abbrev": "PHI",
+    "player": "Dean Wade",
+    "status": "Out",
+    "reason": "Left Hamstring Injury Management; Illness"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "08:00",
+    "matchup": "GSW@CLE",
+    "team": "Golden State Warriors",
+    "team_abbrev": "GSW",
+    "player": "Charles Bassey",
+    "status": "Questionable",
+    "reason": "Left Quadriceps Soreness"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "08:00",
+    "matchup": "GSW@CLE",
+    "team": "Golden State Warriors",
+    "team_abbrev": "GSW",
+    "player": "Jimmy Butler III",
+    "status": "Out",
+    "reason": "Right ACL Repair / Surgery"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "08:00",
+    "matchup": "GSW@CLE",
+    "team": "Golden State Warriors",
+    "team_abbrev": "GSW",
+    "player": "Draymond Green",
+    "status": "Questionable",
+    "reason": "Right Neck Stiffness / Soreness"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "08:00",
+    "matchup": "GSW@CLE",
+    "team": "Golden State Warriors",
+    "team_abbrev": "GSW",
+    "player": "De'Anthony Melton",
+    "status": "Questionable",
+    "reason": "Right Low Back Tightness"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "08:00",
+    "matchup": "GSW@CLE",
+    "team": "Golden State Warriors",
+    "team_abbrev": "GSW",
+    "player": "Moses Moody",
+    "status": "Out",
+    "reason": "Left Patellar Tendon Repair / Surgery"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "08:00",
+    "matchup": "GSW@CLE",
+    "team": "Golden State Warriors",
+    "team_abbrev": "GSW",
+    "player": "Kristaps Porzingis",
+    "status": "Out",
+    "reason": "Not With Team"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "08:00",
+    "matchup": "GSW@CLE",
+    "team": "Cleveland Cavaliers",
+    "team_abbrev": "CLE",
+    "player": "Khalifa Diop",
+    "status": "Out",
+    "reason": "G League - On Assignment"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "08:00",
+    "matchup": "GSW@CLE",
+    "team": "Cleveland Cavaliers",
+    "team_abbrev": "CLE",
+    "player": "Craig Porter Jr.",
+    "status": "Questionable",
+    "reason": "Illness"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "08:00",
+    "matchup": "GSW@CLE",
+    "team": "Cleveland Cavaliers",
+    "team_abbrev": "CLE",
+    "player": "Meleek Thomas",
+    "status": "Questionable",
+    "reason": "Illness"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "08:00",
+    "matchup": "GSW@CLE",
+    "team": "Cleveland Cavaliers",
+    "team_abbrev": "CLE",
+    "player": "Nae'Qwan Tomlin",
+    "status": "Out",
+    "reason": "Low Back Stress"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "08:00",
+    "matchup": "GSW@CLE",
+    "team": "Cleveland Cavaliers",
+    "team_abbrev": "CLE",
+    "player": "Ernest Udeh Jr.",
+    "status": "Out",
+    "reason": "Reaction G League - Two-Way"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "08:30",
+    "matchup": "NYK@MIA",
+    "team": "New York Knicks",
+    "team_abbrev": "NYK",
+    "player": "OG Anunoby",
+    "status": "Questionable",
+    "reason": "Right Hamstring Strain"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "08:30",
+    "matchup": "NYK@MIA",
+    "team": "New York Knicks",
+    "team_abbrev": "NYK",
+    "player": "Jordan Clarkson",
+    "status": "Out",
+    "reason": "Right Plantar Fasciitis"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "08:30",
+    "matchup": "NYK@MIA",
+    "team": "New York Knicks",
+    "team_abbrev": "NYK",
+    "player": "Miles McBride",
+    "status": "Out",
+    "reason": "Left Athletic Pubalgia"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "08:30",
+    "matchup": "NYK@MIA",
+    "team": "Miami Heat",
+    "team_abbrev": "MIA",
+    "player": "Giannis Antetokounmpo",
+    "status": "Available",
+    "reason": "Left Toe Soreness"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "08:30",
+    "matchup": "NYK@MIA",
+    "team": "Miami Heat",
+    "team_abbrev": "MIA",
+    "player": "Pelle Larsson",
+    "status": "Doubtful",
+    "reason": "Left Ankle Sprain"
+   },
+   {
+    "date": "12/12/2026",
+    "time_et": "08:30",
+    "matchup": "NYK@MIA",
+    "team": "Miami Heat",
+    "team_abbrev": "MIA",
+    "player": "Klay Thompson",
+    "status": "Available",
+    "reason": "Left Ankle Sprain"
+   }
+  ],
+  "not_submitted": [
+   {
+    "team": "Minnesota Timberwolves",
+    "matchup": "MIN@PHX",
+    "date": "12/12/2026"
+   },
+   {
+    "team": "Phoenix Suns",
+    "matchup": "MIN@PHX",
+    "date": "12/12/2026"
+   },
+   {
+    "team": "Denver Nuggets",
+    "matchup": "DEN@UTA",
+    "date": "12/12/2026"
+   },
+   {
+    "team": "Utah Jazz",
+    "matchup": "DEN@UTA",
+    "date": "12/12/2026"
+   },
+   {
+    "team": "Atlanta Hawks",
+    "matchup": "ATL@POR",
+    "date": "12/12/2026"
+   },
+   {
+    "team": "Portland Trail Blazers",
+    "matchup": "ATL@POR",
+    "date": "12/12/2026"
+   }
+  ]
+ }
+}

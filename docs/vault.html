@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!--
+  vault.html  —  the Asset Vault: every future Jazz draft pick, swap and debt
+
+  js/vault.js fills it from data/assets.json, which pipeline/build_assets.py
+  makes from the hand-kept list in config/assets.yaml.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asset Vault: Jazz Analytics</title>
+  <meta name="description" content="Every future draft pick and swap the Utah Jazz hold, and the picks they owe, with protections and source trades.">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <div class="band">
+      <div class="wrap page-title">
+        <h1>Asset Vault</h1>
+        <p>Every future draft pick the Jazz hold, the ones they owe, and the trades behind them.</p>
+      </div>
+    </div>
+
+    <div class="wrap" id="content">
+      <section class="block" id="summary"></section>
+      <section class="block" id="timeline"></section>
+      <section class="block" id="sources"></section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/vault.js"></script>
+</body>
+</html>

@@ -116,6 +116,12 @@
     "players": [],
     "unmatched": [],
     "total": 0.0
+   },
+   "source": {
+    "report_issued_et": "2026-12-11 06:00 PM",
+    "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_06_00PM.pdf",
+    "jazz_not_submitted": true,
+    "opp_not_submitted": true
    }
   }
  },
@@ -138,12 +144,17 @@
   "injuries": {
    "impact_weight": 1.0,
    "questionable_out_probability": 0.5,
+   "doubtful_out_probability": 0.75,
    "shrink_minutes": 250
+  },
+  "lineup_lab": {
+   "shrink_minutes": 250,
+   "prior_possessions": 200
   },
   "betting": {
    "min_edge_to_flag": 2.0,
    "outcome_sd_points": 12.0
   }
  },
- "generated_utc": "2026-12-11T21:54:57Z"
+ "generated_utc": "2026-12-11T23:02:28Z"
 }

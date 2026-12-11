@@ -62,10 +62,14 @@ def load_yaml(name):
 def load_all():
     """Read every data file and settings file the model needs."""
     teams = {t["TEAM_ID"]: t for t in load_json("teams.json")}
+    injuries = None
+    if (DATA_DIR / "injuries.json").exists():          # the official report, if it's been pulled
+        injuries = load_json("injuries.json")
     return {
         "teams": teams,
         "schedule": load_json("schedule.json"),
         "onoff": load_json("onoff.json"),
+        "injuries": injuries,
         "weights": load_yaml("model_weights.yaml"),
         "inputs": load_yaml("game_inputs.yaml"),
     }
@@ -263,19 +267,40 @@ def player_impact(row, settings, pace):
     return per100 * pace / 100, detail
 
 
-def injury_adjustment(onoff, team_id, out, questionable, settings, pace):
-    """Sum the impact of every listed player on one team."""
-    roster = {simplify(r["PLAYER"]): r for r in onoff if r["TEAM_ID"] == team_id}
-    players, unmatched, total = [], [], 0.0
-    for names, prob, status in [(out or [], 1.0, "out"),
-                                (questionable or [], settings["questionable_out_probability"], "questionable")]:
-        for name in names:
-            row = roster.get(simplify(name))
+def status_lists(entries, abbrev, game_date):
+    """Pick one team's players from the official injury report for this game's date,
+    sorted into out / doubtful / questionable. (Probable and Available count as playing.)"""
+    m, d, y = game_date.split("-")[1], game_date.split("-")[2], game_date.split("-")[0]
+    report_date = f"{m}/{d}/{y}"                         # report writes 12/12/2026
+    lists = {"out": [], "doubtful": [], "questionable": []}
+    for e in entries:
+        if e.get("team_abbrev") == abbrev and e.get("date") == report_date:
+            key = e["status"].lower()
+            if key in lists:
+                lists[key].append(e["player"])
+    return lists
+
+
+def injury_adjustment(onoff, team_id, lists, settings, pace):
+    """Sum the impact of every listed player on one team.
+    lists = {"out": [...], "doubtful": [...], "questionable": [...]}"""
+    roster = {simplify(r["PLAYER"]).replace(" ", ""): r for r in onoff if r["TEAM_ID"] == team_id}
+    probability = {"out": 1.0,
+                   "doubtful": settings.get("doubtful_out_probability", 0.75),
+                   "questionable": settings["questionable_out_probability"]}
+    players, unmatched, total, seen = [], [], 0.0, set()
+    for status in ("out", "doubtful", "questionable"):
+        for name in lists.get(status) or []:
+            key = simplify(name).replace(" ", "")      # ignore spaces, accents and capitals
+            if key in seen:
+                continue
+            seen.add(key)
+            row = roster.get(key)
             if row is None:
-                unmatched.append(name)
+                unmatched.append(name)                 # usually: hasn't played for this team this season
                 continue
             pts, detail = player_impact(row, settings, pace)
-            pts *= prob * settings["impact_weight"]
+            pts *= probability[status] * settings["impact_weight"]
             total += pts
             players.append({"player": row["PLAYER"], "status": status, "pts": round(pts, 2), **detail})
     return {"players": players, "unmatched": unmatched, "total": round(total, 2)}
@@ -325,10 +350,25 @@ def project(data, game=None):
     home = w["adjustments"]["home_court_points"] * (1 if jazz_home else -1)
     rest = rest_adjustment(data["schedule"], JAZZ_TEAM_ID, opp_id,
                            date.fromisoformat(game["DATE"]), w["adjustments"])
-    inj_j = injury_adjustment(data["onoff"], JAZZ_TEAM_ID, inputs.get("jazz_out"),
-                              inputs.get("jazz_questionable"), w["injuries"], eff["pace"])
-    inj_o = injury_adjustment(data["onoff"], opp_id, inputs.get("opponent_out"),
-                              inputs.get("opponent_questionable"), w["injuries"], eff["pace"])
+    # Injuries: start from the official NBA report (if pulled and switched on),
+    # then add anything typed into config/game_inputs.yaml.
+    report = data.get("injuries") if inputs.get("use_official_injury_report", True) else None
+    entries = (report or {}).get("entries", [])
+    lists_j = status_lists(entries, "UTA", game["DATE"])
+    lists_o = status_lists(entries, opp["TEAM_ABBREV"], game["DATE"])
+    lists_j["out"] += inputs.get("jazz_out") or []
+    lists_j["questionable"] += inputs.get("jazz_questionable") or []
+    lists_o["out"] += inputs.get("opponent_out") or []
+    lists_o["questionable"] += inputs.get("opponent_questionable") or []
+    inj_j = injury_adjustment(data["onoff"], JAZZ_TEAM_ID, lists_j, w["injuries"], eff["pace"])
+    inj_o = injury_adjustment(data["onoff"], opp_id, lists_o, w["injuries"], eff["pace"])
+    pending = {x["team"] for x in (report or {}).get("not_submitted", [])}
+    injury_source = {
+        "report_issued_et": (report or {}).get("report_issued_et"),
+        "report_url": (report or {}).get("report_url"),
+        "jazz_not_submitted": "Utah Jazz" in pending,
+        "opp_not_submitted": opp["TEAM_NAME"] in pending,
+    }
     # Each total is negative (points that team loses). Jazz losses count against
     # the Jazz; opponent losses count in the Jazz's favor, hence the minus sign.
     injuries = inj_j["total"] - inj_o["total"]
@@ -361,7 +401,7 @@ def project(data, game=None):
         "win_probability": round(win_probability(margin, sd), 3),
         "details": {"efficiency": eff, "four_factors": ff, "four_factor_fit": fit,
                     "three_point": three, "rest": rest,
-                    "injuries": {"jazz": inj_j, "opponent": inj_o}},
+                    "injuries": {"jazz": inj_j, "opponent": inj_o, "source": injury_source}},
         "weights_used": w,
     }
 

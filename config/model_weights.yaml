@@ -56,13 +56,26 @@ adjustments:
 injuries:
   # 1.0 = apply each missing player's full estimated impact (from on/off).
   impact_weight: 1.00
-  # Players listed "questionable" count as this share of being out.
+  # Players listed "questionable" or "doubtful" count as this share of being out.
+  # ("Probable" and "available" players are treated as playing.)
   questionable_out_probability: 0.50
+  doubtful_out_probability: 0.75
   # Shrinkage for small samples: a player's on/off is trusted in
   # proportion to  minutes / (minutes + shrink_minutes).
   # With 250, a player with 250 minutes gets 50% credibility, 750 gets 75%.
   # (Same idea as weighting a property's short rent history against market rent.)
   shrink_minutes: 250
+
+lineup_lab:
+  # The Lineup Lab builder's projection (v1, to revisit in the model review):
+  #   each player's "on-court" net rating, minus the team's net rating,
+  #   trusted in proportion to  minutes / (minutes + shrink_minutes);
+  #   averaged over the five players and added to the team's net rating.
+  shrink_minutes: 250
+  # If the five have actually played together, their real net rating is
+  # blended in, weighted by possessions / (possessions + prior_possessions).
+  # With 200, a lineup with 200 possessions counts 50% real results.
+  prior_possessions: 200
 
 betting:
   # Only call it a "model lean" when the model and the Vegas spread

@@ -9,10 +9,6 @@
    function per component.
    ===================================================================== */
 
-// Make text safe to insert into the page (stops odd characters in names breaking the HTML).
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g,
-  (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
 // Friendly names and plain-English phrasing for each of the Four Factors.
 // "lowerIsBetter" matters for turnovers: fewer is good.
 const FACTORS = {
@@ -145,7 +141,10 @@ function waterfallRows(steps) {
 function renderBridge(r) {
   const b = r.bridge, d = r.details, w = r.weights_used;
   const opp = r.game.opponent_abbrev;
-  const names = (list) => list.length ? list.map((p) => esc(p.player) + (p.status === "questionable" ? " (Q)" : "")).join(", ") : "None entered";
+  const tagOf = { questionable: " (Q)", doubtful: " (D)" };
+  const src = d.injuries.source || {};
+  const none = (pending) => pending ? "Report not submitted yet" : src.report_issued_et ? "None on the report" : "None entered";
+  const names = (list, pending) => list.length ? list.map((p) => esc(p.player) + (tagOf[p.status] || "")).join(", ") : none(pending);
   const steps = [
     { label: "Matchup ratings", value: b.reconciled_base,
       sub: `Efficiency ${fmt.signed(b.efficiency_approach)} × ${fmt.pct(w.reconciliation.efficiency_approach)}
@@ -157,8 +156,8 @@ function renderBridge(r) {
   steps.push(
     { label: "Home court", value: b.home_court, sub: r.game.jazz_home ? "Jazz at home" : "Jazz on the road" },
     { label: "Rest", value: b.rest, sub: `Days off: Jazz ${d.rest.jazz_rest_days}, ${opp} ${d.rest.opp_rest_days}` },
-    { label: "Jazz injuries", value: b.jazz_injuries, sub: names(d.injuries.jazz.players) },
-    { label: `${nickname(r.game.opponent)} injuries`, value: b.opponent_injuries, sub: names(d.injuries.opponent.players) },
+    { label: "Jazz injuries", value: b.jazz_injuries, sub: names(d.injuries.jazz.players, src.jazz_not_submitted) },
+    { label: `${nickname(r.game.opponent)} injuries`, value: b.opponent_injuries, sub: names(d.injuries.opponent.players, src.opp_not_submitted) },
     { label: "Projected Jazz margin", value: b.projected_margin, total: true },
   );
   return `
@@ -286,11 +285,11 @@ function renderDeeper(r) {
 
   const injuryList = (side, label) => {
     const inj = d.injuries[side];
-    const rows = inj.players.map((p) => `<tr><td>${esc(p.player)}${p.status === "questionable" ? " (questionable)" : ""}</td>
+    const rows = inj.players.map((p) => `<tr><td>${esc(p.player)}${p.status !== "out" ? ` (${p.status})` : ""}</td>
       <td>${fmt.signed(p.on_off_diff)}</td><td>${fmt.pct(p.minutes_share)}</td><td>${fmt.pct(p.credibility)}</td>
       <td><b>${fmt.signed(p.pts)}</b></td></tr>`).join("");
     const missing = inj.unmatched.length
-      ? `<p class="muted">Not found in the data (check spelling): ${inj.unmatched.map(esc).join(", ")}</p>` : "";
+      ? `<p class="muted">Listed but not counted (no minutes for this team this season, or a misspelled name): ${inj.unmatched.map(esc).join(", ")}</p>` : "";
     if (!rows) return `<p><b>${label}:</b> none entered.</p>${missing}`;
     return `<p><b>${label}</b></p><table><thead><tr><th>Player</th><th>On/off</th><th>Min share</th>
       <th>Credibility</th><th>Pts</th></tr></thead><tbody>${rows}</tbody></table>${missing}`;
@@ -302,6 +301,9 @@ function renderDeeper(r) {
         <p>Days off before this game: Jazz <b>${d.rest.jazz_rest_days}</b>, ${esc(oppName)} <b>${d.rest.opp_rest_days}</b>
         (0 means the second night of a back-to-back). Back-to-back: ${fmt.signed(d.rest.back_to_back_pts)} pts.
         Rest edge: ${fmt.signed(d.rest.rest_edge_pts)} pts.</p>
+        <p>${d.injuries.source?.report_issued_et ? `Injuries come from the NBA's official injury report issued
+        ${esc(d.injuries.source.report_issued_et)} ET, plus anything added in <code>config/game_inputs.yaml</code>.
+        Doubtful counts 75% and questionable 50% of being out.` : ""}</p>
         <p>A missing player's cost comes from his on/off numbers: how much better the team's net rating is with him
         on the floor, times his share of minutes, discounted when the sample is small ("credibility").</p>
         ${injuryList("jazz", "Jazz")}
@@ -346,19 +348,19 @@ function renderDeeper(r) {
 /* ---------- Run it ---------- */
 
 async function main() {
-  const page = document.getElementById("page");
+  renderHeader("index.html");
   try {
     const r = await loadData("preview.json");
     document.getElementById("hero").innerHTML = renderHero(r);
     document.getElementById("bridge").innerHTML = renderBridge(r);
     document.getElementById("factors").innerHTML = renderFactors(r);
     document.getElementById("deeper").innerHTML = renderDeeper(r);
-    document.getElementById("updated").textContent =
-      `Model v1 projection, generated ${updatedStamp(r.generated_utc)}.`;
+    renderFooter(`Model v1 projection, generated ${updatedStamp(r.generated_utc)}.`);
     document.title = `Jazz ${r.game.jazz_home ? "vs" : "at"} ${nickname(r.game.opponent)}: Game Preview`;
     enableTooltips();
   } catch (err) {
-    showProblem(page, esc(err.message));
+    renderFooter();
+    showProblem(document.getElementById("content"), esc(err.message));
   }
 }
 

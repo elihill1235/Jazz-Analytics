@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!--
+  players.html  —  every Jazz player's stats this season, plus career history
+
+  js/players.js fills the table from data/players.json and the career
+  panel from data/player_careers.json.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Players: Jazz Analytics</title>
+  <meta name="description" content="Basic and advanced stats for every Utah Jazz player this season, with career history.">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <div class="band">
+      <div class="wrap page-title">
+        <h1>Players</h1>
+        <p>Everyone who has played for the Jazz this season. Click a column to sort, or a player for his career.</p>
+      </div>
+    </div>
+
+    <div class="wrap" id="content">
+      <section class="block">
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Stat view" id="views"></div>
+          <label class="inline"><input type="checkbox" id="roster-only" checked> Current roster only</label>
+        </div>
+        <div class="scroll"><table id="table"></table></div>
+        <p class="note" id="view-note"></p>
+      </section>
+
+      <section class="block" id="player"></section>
+
+      <section class="block">
+        <header><h2>What the stats mean</h2></header>
+        <div id="glossary"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/players.js"></script>
+</body>
+</html>

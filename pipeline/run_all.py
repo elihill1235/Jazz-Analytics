@@ -7,12 +7,14 @@ so one hiccup doesn't throw out all the other fresh data.
 
 How to run (from the Jazz-Analytics folder):
   python3 pipeline/run_all.py
-Takes about a minute, mostly spent pausing politely between requests.
+Takes about a minute and a half, mostly spent pausing politely between requests.
 """
 
 import sys
 import time
 
+import build_assets
+import fetch_injuries
 import fetch_lineups
 import fetch_onoff
 import fetch_players
@@ -25,6 +27,8 @@ STEPS = [
     ("Lineups", fetch_lineups.main),
     ("Schedule", fetch_schedule.main),
     ("On/off", fetch_onoff.main),
+    ("Injuries", fetch_injuries.main),
+    ("Asset Vault", build_assets.main),
 ]
 
 

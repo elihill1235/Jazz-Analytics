@@ -1,11 +1,11 @@
 # =====================================================================
 #  game_inputs.yaml  —  fill this in before each game
 # =====================================================================
-#  The model gets everything else from the data files. These three things
-#  you enter by hand (for now):
+#  The model gets everything else from the data files, including injuries
+#  from the NBA's official injury report. You enter by hand:
 #    1. Which game (leave blank for the Jazz's next game)
 #    2. The Vegas spread
-#    3. Who's injured (from the official NBA injury report, posted on game day)
+#    3. Optional: extra injury news that isn't on the official report yet
 #
 #  Player names: type them like "Lauri Markkanen". Accents and capital
 #  letters don't matter ("Jusuf Nurkic" works).
@@ -20,8 +20,11 @@ game_date:
 # Leave blank if you don't have it yet.
 vegas_spread_jazz:
 
-# Injuries. Put each name on its own line starting with "- ".
-# Leave a list as [] if nobody is listed.
+# Use the NBA's official injury report automatically (true or false).
+use_official_injury_report: true
+
+# Extra injuries, added on top of the official report. Put each name on its
+# own line starting with "- ". Leave a list as [] if there's nothing to add.
 jazz_out: []
 jazz_questionable: []
 

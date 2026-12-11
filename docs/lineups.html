@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!--
+  lineups.html  —  the Lineup Lab
+
+  Top: every five-man Jazz lineup used this season (data/lineups.json).
+  Bottom: a builder. Pick five players and get a projected net rating and
+  plus-minus, built from each player's on-court numbers (data/players.json).
+  Filled in by js/lineups.js.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lineup Lab: Jazz Analytics</title>
+  <meta name="description" content="Net rating and plus-minus for every Utah Jazz five-man lineup, and a builder to project your own.">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <div class="band">
+      <div class="wrap page-title">
+        <h1>Lineup Lab</h1>
+        <p>How every five-man Jazz group has played this season, and a builder to project your own.</p>
+      </div>
+    </div>
+
+    <div class="wrap" id="content">
+      <section class="block" id="builder"></section>
+
+      <section class="block">
+        <header>
+          <h2>Lineups used this season</h2>
+          <p id="lineup-intro"></p>
+        </header>
+        <div class="controls">
+          <label class="inline">At least <b id="min-label">10</b> minutes together
+            <input type="range" id="min-minutes" min="0" max="60" step="5" value="10"></label>
+        </div>
+        <div class="scroll"><table id="table"></table></div>
+        <p class="note">Click a lineup to load it into the builder. <span class="warn">Small sample</span> marks
+        lineups with under 100 possessions, where a few hot or cold shooting nights swing the numbers.</p>
+      </section>
+
+      <section class="block">
+        <details>
+          <summary>How the projection works</summary>
+          <div class="details-body" id="method"></div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/lineups.js"></script>
+</body>
+</html>
