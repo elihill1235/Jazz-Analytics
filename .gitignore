@@ -1,0 +1,19 @@
+# Files Git should never upload to GitHub.
+# (Like hiding scratch tabs before you send a model to a client.)
+
+# Python's auto-generated cache files
+__pycache__/
+*.pyc
+
+# The project's private Python environment (each computer builds its own)
+.venv/
+venv/
+
+# Mac system clutter
+.DS_Store
+
+# Secret keys (e.g. a future odds API key) must never go online
+.env
+
+# Personal notes that stay on this Mac only
+PRIVATE_NOTES.md

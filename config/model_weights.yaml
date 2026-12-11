@@ -1,0 +1,75 @@
+# =====================================================================
+#  model_weights.yaml  —  the matchup model's "assumptions tab"
+# =====================================================================
+#
+#  Like the inputs tab of a financial model: the formulas (Python code in
+#  model/) never change, but you can tweak these numbers and re-run to
+#  see how the projection moves.
+#
+#  HOW TO EDIT
+#   - Change only the numbers to the right of the colons.
+#   - Lines starting with # are notes; the computer ignores them.
+#   - Keep the indentation (spaces) exactly as it is.
+#
+#  HOW THE MODEL USES THESE (v1)
+#   Like an appraisal, the model values the matchup two ways, then
+#   reconciles them into one number:
+#     A) Efficiency approach   : Jazz offense vs. opponent defense, and
+#                                vice versa, using offensive/defensive ratings
+#     B) Four Factors approach : predicts each side's shooting, turnovers,
+#                                rebounding and free throws in THIS matchup,
+#                                then converts those to points
+#   Then it adds adjustments that are already in points:
+#     home court + rest + injuries
+#
+#   Projected Jazz margin = reconciled base margin + adjustments
+#
+#  These are STARTING GUESSES. We'll test them against past games and the
+#  Vegas spread later, then tune them.
+# =====================================================================
+
+# How much each approach counts in the reconciled base margin.
+# Must add up to 1.0 (like reconciling income vs. sales-comparison values).
+reconciliation:
+  efficiency_approach: 0.70
+  four_factors_approach: 0.30
+
+# How much to trust the last 10 games vs. the whole season when averaging
+# a team's numbers. Must add up to 1.0.
+recency_blend:
+  full_season: 0.70
+  last_10_games: 0.30
+
+# 3-point profile: shown in the breakdown to EXPLAIN the matchup.
+# Set to 0 because the 3-point effect is already inside both approaches
+# above (3s are part of offensive rating and of eFG%). Adding it again
+# would count it twice. Something to discuss before turning it on.
+three_point_profile_weight: 0.0
+
+# Fixed adjustments, already in points (not multipliers).
+adjustments:
+  home_court_points: 2.0        # added when the Jazz are home, subtracted when away
+  back_to_back_penalty: 1.5     # taken off a team playing its 2nd game in 2 nights
+  rest_day_edge_per_day: 0.5    # per extra day of rest vs. the opponent
+  max_rest_edge: 1.5            # the rest adjustment can't exceed this (either way)
+
+injuries:
+  # 1.0 = apply each missing player's full estimated impact (from on/off).
+  impact_weight: 1.00
+  # Players listed "questionable" count as this share of being out.
+  questionable_out_probability: 0.50
+  # Shrinkage for small samples: a player's on/off is trusted in
+  # proportion to  minutes / (minutes + shrink_minutes).
+  # With 250, a player with 250 minutes gets 50% credibility, 750 gets 75%.
+  # (Same idea as weighting a property's short rent history against market rent.)
+  shrink_minutes: 250
+
+betting:
+  # Only call it a "model lean" when the model and the Vegas spread
+  # differ by at least this many points.
+  min_edge_to_flag: 2.0
+  # How spread out real results are around a projection, in points
+  # (the standard deviation). Used to turn a projected margin into a
+  # win probability. NBA games typically land within about 12 points of
+  # the expected margin; we'll measure our own once we have results.
+  outcome_sd_points: 12.0

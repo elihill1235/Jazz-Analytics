@@ -1,0 +1,4 @@
+# Python libraries this project uses. Install them with:  pip install -r requirements.txt
+nba_api      # pulls stats from stats.nba.com
+pandas       # tables of data (like Excel, in Python)
+pyyaml       # reads the model's settings file (weights)

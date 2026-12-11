@@ -1,0 +1,243 @@
+/* =====================================================================
+   site.css  —  how every page looks (colors, fonts, spacing)
+
+   Like a workbook's cell styles: define them once here, and every page
+   that uses them updates when you change them.
+
+   The "--name: value" lines below are CSS variables, named colors and
+   sizes that the rest of the file refers to. Change a color here and it
+   changes everywhere.
+   ===================================================================== */
+
+/* Fonts are stored with the site (in docs/fonts/), so the page doesn't depend
+   on any outside service. Barlow is free under the SIL Open Font License. */
+@font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: swap; src: url("../fonts/barlow-condensed-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: url("../fonts/barlow-condensed-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url("../fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("../fonts/barlow-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("../fonts/barlow-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  color-scheme: light;
+  --paper:     #f6f5f9;   /* page background: cool off-white */
+  --surface:   #ffffff;   /* panels */
+  --ink:       #1f1a2e;   /* main text: deep "Wasatch dusk" purple-black */
+  --muted:     #615a72;   /* secondary text */
+  --rule:      #e2dfe9;   /* thin lines */
+  --gold:      #c98a0b;   /* Jazz gold accent (text-safe shade) */
+  --gold-fill: #e9a82b;   /* gold for marks and underlines */
+  --jazz-edge: #257de0;   /* chart: good for the Jazz */
+  --opp-edge:  #ec4647;   /* chart: good for the opponent */
+  --total:     #3b3150;   /* chart: totals */
+  --zero:      #9c96a8;   /* chart: the zero line */
+
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --radius: 6px;
+  --max: 980px;
+}
+
+/* Dark mode follows the device setting. Colors are re-picked for a dark
+   background, not just inverted. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper:     #15121c;
+    --surface:   #1e1a28;
+    --ink:       #eeeaf5;
+    --muted:     #a9a2b8;
+    --rule:      #332d40;
+    --gold:      #f0b53a;
+    --gold-fill: #f0b53a;
+    --jazz-edge: #338ced;
+    --opp-edge:  #eb6263;
+    --total:     #cfc7e0;
+    --zero:      #6f6880;
+  }
+}
+/* Same dark colors when a viewer switches the theme by hand. */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper:     #15121c;
+    --surface:   #1e1a28;
+    --ink:       #eeeaf5;
+    --muted:     #a9a2b8;
+    --rule:      #332d40;
+    --gold:      #f0b53a;
+    --gold-fill: #f0b53a;
+    --jazz-edge: #338ced;
+    --opp-edge:  #eb6263;
+    --total:     #cfc7e0;
+    --zero:      #6f6880;
+}
+:root[data-theme="light"] { color-scheme: light; }
+
+/* ---------- Base ---------- */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--gold-fill);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; margin: 0; }
+h2 { font-size: 28px; letter-spacing: 0.01em; }
+h3 { font-size: 21px; }
+p { margin: 0 0 0.8em; max-width: 68ch; }
+.muted { color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- Header and navigation ---------- */
+
+.site-header { border-bottom: 1px solid var(--rule); background: var(--surface); }
+.site-header .wrap {
+  display: flex; align-items: baseline; gap: 28px; flex-wrap: wrap;
+  padding-top: 14px; padding-bottom: 0;
+}
+.wordmark {
+  font-family: var(--display); font-weight: 700; font-size: 24px;
+  text-decoration: none; padding-bottom: 12px;
+}
+.wordmark span { color: var(--gold); }
+/* The menu scrolls sideways on narrow screens instead of widening the page. */
+nav { min-width: 0; flex: 1 1 auto; overflow-x: auto; scrollbar-width: none; }
+nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+nav li { padding-bottom: 12px; white-space: nowrap; font-size: 16px; }
+nav a { text-decoration: none; }
+nav .current { box-shadow: inset 0 -3px 0 var(--gold-fill); font-weight: 600; }
+nav .soon { color: var(--muted); }
+nav .soon small { font-size: 12px; margin-left: 4px; }
+
+/* ---------- Hero: the answer ---------- */
+
+.hero { padding: 40px 0 34px; }
+.matchup { font-size: 17px; color: var(--muted); margin-bottom: 6px; }
+.matchup strong { color: var(--ink); font-weight: 600; }
+
+.call { display: flex; align-items: flex-end; gap: 28px; flex-wrap: wrap; }
+.spread {
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(76px, 15vw, 150px); line-height: 0.88; letter-spacing: -0.01em;
+  margin: 0;
+}
+.spread .team { font-weight: 500; }
+.call-side { padding-bottom: 8px; }
+.winprob { font-family: var(--display); font-size: 30px; font-weight: 600; line-height: 1; }
+.winprob-label { font-size: 15px; color: var(--muted); }
+
+.headline { font-size: 21px; margin-top: 22px; max-width: 60ch; }
+.why { color: var(--muted); max-width: 64ch; }
+
+.vegas {
+  margin-top: 18px; display: inline-flex; flex-wrap: wrap; gap: 6px 22px;
+  border-left: 3px solid var(--gold-fill); padding: 4px 0 4px 14px;
+}
+.vegas b { font-weight: 600; }
+
+/* ---------- Sections ---------- */
+
+section.block { padding: 30px 0; border-top: 1px solid var(--rule); }
+section.block > header { margin-bottom: 16px; }
+section.block > header p { margin-top: 6px; color: var(--muted); }
+
+/* ---------- Charts (built from plain HTML rows) ---------- */
+
+.chart { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px 18px 10px; }
+.row {
+  display: grid; grid-template-columns: minmax(130px, 34%) 1fr 64px;
+  align-items: center; gap: 12px; padding: 7px 0;
+}
+.row + .row { border-top: 1px solid var(--rule); }
+.row-label { font-size: 15px; line-height: 1.3; }
+.row-label small { display: block; color: var(--muted); font-size: 13px; }
+.row-value { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.row.total .row-label, .row.total .row-value { font-weight: 700; }
+
+.track { position: relative; height: 22px; }
+.track .zero { position: absolute; top: -7px; bottom: -7px; width: 1px; background: var(--zero); }
+.bar {
+  position: absolute; top: 3px; height: 16px; border-radius: 4px;
+  min-width: 2px; cursor: default;
+}
+.bar.pos { background: var(--jazz-edge); }
+.bar.neg { background: var(--opp-edge); }
+.bar.total { background: var(--total); }
+/* A zero-value step: a small tick at the running total, meaning "no change here". */
+.bar.empty { background: var(--zero); width: 2px !important; height: 16px; border-radius: 1px; }
+.bar:hover, .bar:focus-visible { filter: brightness(1.12); }
+
+.chart-key { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--muted); padding: 10px 0 4px; }
+.chart-key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.key-pos { background: var(--jazz-edge); }
+.key-neg { background: var(--opp-edge); }
+.key-total { background: var(--total); }
+
+/* Tooltip shown when hovering or tapping a bar */
+.tip {
+  position: fixed; z-index: 10; pointer-events: none; max-width: 260px;
+  background: var(--ink); color: var(--paper); font-size: 14px; line-height: 1.35;
+  padding: 8px 10px; border-radius: 5px; opacity: 0; transition: opacity 0.12s;
+}
+.tip.show { opacity: 1; }
+
+/* ---------- Tables ---------- */
+
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 15px; }
+th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--rule); }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-weight: 600; color: var(--muted); font-size: 14px; }
+
+/* ---------- "Go deeper" sections that open on click ---------- */
+
+details { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); margin-bottom: 10px; }
+summary {
+  cursor: pointer; padding: 14px 18px; font-family: var(--display); font-size: 21px; font-weight: 600;
+  list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-family: var(--body); font-weight: 400; color: var(--muted); }
+details[open] summary::after { content: "−"; }
+summary small { font-family: var(--body); font-size: 14px; font-weight: 400; color: var(--muted); margin-left: auto; }
+.details-body { padding: 0 18px 16px; }
+.details-body p { font-size: 16px; }
+
+/* ---------- Footer and messages ---------- */
+
+.site-footer { border-top: 1px solid var(--rule); padding: 22px 0 40px; font-size: 14px; color: var(--muted); }
+.notice {
+  background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--opp-edge);
+  padding: 16px 18px; border-radius: var(--radius); margin: 40px 0;
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  nav { flex-basis: 100%; margin: 0 -20px; padding: 0 20px; }
+  .hero { padding: 26px 0 24px; }
+  .call { gap: 10px 22px; }
+  .row { grid-template-columns: 1fr 56px; gap: 4px 10px; }
+  .row-label { grid-column: 1 / 3; }
+  .track { grid-column: 1 / 2; }
+  table { font-size: 14px; }
+  th, td { padding: 6px 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!--
+  index.html  —  the Game Preview page (the site's home page)
+
+  HTML is the page's skeleton: headings, sections, links. It doesn't hold
+  any numbers itself. The empty <div>s with ids (hero, bridge, factors,
+  deeper) are slots that js/preview.js fills in from data/preview.json.
+
+  Think of it like a report template with named ranges: the layout is
+  fixed, and the numbers flow in from the data tab.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Preview: Jazz Analytics</title>
+  <meta name="description" content="A model-based preview of the Utah Jazz's next game.">
+
+  <!-- All styling (colors, fonts, spacing) lives in one file. -->
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="index.html">Jazz <span>Analytics</span></a>
+      <nav aria-label="Sections">
+        <ul>
+          <li class="current"><a href="index.html" aria-current="page">Game Preview</a></li>
+          <li class="soon">Injury Report<small>soon</small></li>
+          <li class="soon">Players<small>soon</small></li>
+          <li class="soon">Lineup Lab<small>soon</small></li>
+          <li class="soon">Trade Analyzer<small>soon</small></li>
+          <li class="soon">Asset Vault<small>soon</small></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="page">
+    <section class="hero" id="hero"><p class="muted">Loading the projection…</p></section>
+    <section class="block" id="bridge"></section>
+    <section class="block" id="factors"></section>
+    <section class="block" id="deeper"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p id="updated"></p>
+      <p>Data from stats.nba.com via nba_api. A personal analytics project, not affiliated with the Utah Jazz or the NBA.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts load last so the page skeleton appears first. -->
+  <script src="js/common.js"></script>
+  <script src="js/preview.js"></script>
+</body>
+</html>

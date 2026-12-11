@@ -1,0 +1,149 @@
+{
+ "game": {
+  "date": "2026-12-12",
+  "game_id": "0022600347",
+  "jazz_home": true,
+  "opponent": "Denver Nuggets",
+  "opponent_abbrev": "DEN",
+  "label": "",
+  "arena": "Delta Center",
+  "city": "Salt Lake City",
+  "tipoff_utc": "2026-12-13T02:30:00Z"
+ },
+ "records": {
+  "jazz": "7-18",
+  "opp": "12-10"
+ },
+ "bridge": {
+  "efficiency_approach": -1.09,
+  "four_factors_approach": -0.82,
+  "reconciled_base": -1.01,
+  "three_point_profile": 0.0,
+  "home_court": 2.0,
+  "rest": 0.0,
+  "jazz_injuries": 0.0,
+  "opponent_injuries": -0.0,
+  "projected_margin": 1.0
+ },
+ "projected_jazz_spread": -1.0,
+ "win_probability": 0.533,
+ "details": {
+  "efficiency": {
+   "league_avg_rating": 113.3,
+   "jazz_off_rating": 109.4,
+   "jazz_def_rating": 113.0,
+   "opp_off_rating": 114.7,
+   "opp_def_rating": 117.2,
+   "jazz_pts_per100": 113.2,
+   "opp_pts_per100": 114.3,
+   "pace": 100.2,
+   "jazz_pts": 113.4,
+   "opp_pts": 114.5,
+   "margin": -1.09
+  },
+  "four_factors": {
+   "factors": {
+    "shooting (eFG%)": {
+     "jazz_expected": 0.566,
+     "opp_expected": 0.522,
+     "league_avg": 0.536,
+     "jazz_edge_pts": 6.33
+    },
+    "turnovers (TOV%)": {
+     "jazz_expected": 0.172,
+     "opp_expected": 0.124,
+     "league_avg": 0.152,
+     "jazz_edge_pts": -6.9
+    },
+    "off. rebounding (OREB%)": {
+     "jazz_expected": 0.303,
+     "opp_expected": 0.285,
+     "league_avg": 0.318,
+     "jazz_edge_pts": 1.31
+    },
+    "free throws (FTA rate)": {
+     "jazz_expected": 0.239,
+     "opp_expected": 0.339,
+     "league_avg": 0.274,
+     "jazz_edge_pts": -1.57
+    }
+   },
+   "jazz_pts_per100": 113.1,
+   "opp_pts_per100": 113.9,
+   "margin": -0.82
+  },
+  "four_factor_fit": {
+   "intercept": 31.042968761365657,
+   "coefs": {
+    "shooting (eFG%)": 142.04848714340943,
+    "turnovers (TOV%)": -141.66391237181907,
+    "off. rebounding (OREB%)": 73.50544838747052,
+    "free throws (FTA rate)": 15.719440042810751
+   },
+   "r_squared": 0.9703692299084131
+  },
+  "three_point": {
+   "jazz": {
+    "season_3pa": 36.6,
+    "season_3p_pct": 0.352,
+    "expected_3pa": 38.0,
+    "expected_3p_pct": 0.366,
+    "pts_vs_normal": 3.02
+   },
+   "opp": {
+    "season_3pa": 31.8,
+    "season_3p_pct": 0.341,
+    "expected_3pa": 30.7,
+    "expected_3p_pct": 0.326,
+    "pts_vs_normal": -2.56
+   },
+   "net_pts": 5.58
+  },
+  "rest": {
+   "jazz_rest_days": 1,
+   "opp_rest_days": 1,
+   "back_to_back_pts": 0.0,
+   "rest_edge_pts": 0.0,
+   "total": 0.0
+  },
+  "injuries": {
+   "jazz": {
+    "players": [],
+    "unmatched": [],
+    "total": 0.0
+   },
+   "opponent": {
+    "players": [],
+    "unmatched": [],
+    "total": 0.0
+   }
+  }
+ },
+ "weights_used": {
+  "reconciliation": {
+   "efficiency_approach": 0.7,
+   "four_factors_approach": 0.3
+  },
+  "recency_blend": {
+   "full_season": 0.7,
+   "last_10_games": 0.3
+  },
+  "three_point_profile_weight": 0.0,
+  "adjustments": {
+   "home_court_points": 2.0,
+   "back_to_back_penalty": 1.5,
+   "rest_day_edge_per_day": 0.5,
+   "max_rest_edge": 1.5
+  },
+  "injuries": {
+   "impact_weight": 1.0,
+   "questionable_out_probability": 0.5,
+   "shrink_minutes": 250
+  },
+  "betting": {
+   "min_edge_to_flag": 2.0,
+   "outcome_sd_points": 12.0
+  }
+ },
+ "generated_utc": "2026-12-11T21:54:57Z"
+}
